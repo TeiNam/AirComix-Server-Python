@@ -8,7 +8,7 @@ version = "1.0.4"
 description = "Python port of comix-server for streaming comic books to AirComix iOS app"
 readme = "README.md"
 license = "MIT"
-requires-python = ">=3.11"
+requires-python = ">=3.14"
 authors = [
     {name = "Comix Server Team"},
 ]
@@ -18,38 +18,38 @@ classifiers = [
     "Intended Audience :: End Users/Desktop",
     "License :: OSI Approved :: MIT License",
     "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3.11",
-    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
     "Topic :: Internet :: WWW/HTTP :: HTTP Servers",
     "Topic :: Multimedia :: Graphics :: Viewers",
 ]
 
 dependencies = [
-    "fastapi>=0.104.0",
-    "uvicorn[standard]>=0.24.0",
-    "pydantic>=2.5.0",
-    "pydantic-settings>=2.1.0",
-    "python-dotenv>=1.0.0",
-    "aiofiles>=23.2.1",
-    "pillow>=10.1.0",
-    "rarfile>=4.1",
-    "python-multipart>=0.0.6",
-    "chardet>=5.2.0",
-    "watchdog>=3.0.0",
+    "fastapi>=0.168.4",
+    "uvicorn[standard]>=0.58.0",
+    "pydantic>=2.14.4",
+    "pydantic-settings>=2.16.4",
+    "python-dotenv>=1.2.4",
+    "aiofiles>=25.1.0",
+    "pillow>=13.0.0",
+    "rarfile>=4.5",
+    "python-multipart>=0.0.37",
+    "chardet>=7.7.0",
+    "watchdog>=7.1.1",
 ]
 
 [project.optional-dependencies]
 dev = [
-    "pytest>=7.4.0",
-    "pytest-asyncio>=0.21.0",
-    "pytest-cov>=4.1.0",
-    "black>=23.11.0",
-    "isort>=5.12.0",
-    "mypy>=1.7.0",
-    "flake8>=6.1.0",
-    "httpx>=0.25.0",  # for testing FastAPI
-    "requests>=2.31.0",  # for compatibility testing
-    "psutil>=5.9.0",  # for performance monitoring
+    "pytest>=9.2.0",
+    "pytest-asyncio>=1.5.0",
+    "pytest-cov>=7.1.0",
+    "black>=26.12.0",
+    "isort>=9.0.2",
+    "mypy>=2.5.0",
+    "flake8>=7.5.0",
+    "httpx>=0.29.0",  # for testing FastAPI
+    "requests>=2.34.2",  # for compatibility testing
+    "psutil>=7.2.2",  # for performance monitoring
 ]
 
 [project.scripts]
@@ -65,7 +65,7 @@ packages = ["app"]
 
 [tool.black]
 line-length = 88
-target-version = ['py311']
+target-version = ['py314']
 include = '\.pyi?$'
 extend-exclude = '''
 /(
@@ -88,7 +88,7 @@ line_length = 88
 known_first_party = ["app"]
 
 [tool.mypy]
-python_version = "3.11"
+python_version = "3.14"
 warn_return_any = true
 warn_unused_configs = true
 disallow_untyped_defs = true

@@ -2,7 +2,7 @@
 # Multi-stage build for optimized production deployment
 
 # Build stage - 의존성 설치 및 빌드
-FROM python:3.11-slim AS builder
+FROM python:3.15-slim AS builder
 
 # uv 는 버전을 고정해야 빌드가 재현된다
 COPY --from=ghcr.io/astral-sh/uv:0.13.4 /uv /usr/local/bin/uv
@@ -38,7 +38,7 @@ COPY README.md ./
 RUN uv sync --locked --no-editable
 
 # Production stage - 실행 환경
-FROM python:3.11-slim AS production
+FROM python:3.15-slim AS production
 
 # 메타데이터 라벨
 LABEL maintainer="Comix Server Team" \

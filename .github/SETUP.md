@@ -22,7 +22,7 @@ GitHub 저장소의 Settings > Secrets and variables > Actions에서 다음 secr
 ### 1. 테스트 워크플로우 (`test.yml`)
 - **트리거**: main, develop 브랜치 push 및 main으로의 PR
 - **기능**:
-  - Python 3.11, 3.12에서 테스트 실행
+  - Python 3.14, 3.15에서 테스트 실행
   - 코드 커버리지 측정 및 Codecov 업로드
   - 코드 품질 검사 (Black, isort, flake8, mypy)
 
