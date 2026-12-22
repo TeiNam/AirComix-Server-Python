@@ -1,6 +1,6 @@
 # Comix Server Python Port
 
-![Python](https://img.shields.io/badge/Python-3.11+-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3.14+-3776AB?style=for-the-badge&logo=python&logoColor=white)
 ![FastAPI](https://img.shields.io/badge/FastAPI-0.104+-009688?style=for-the-badge&logo=fastapi&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-Ready-2496ED?style=for-the-badge&logo=docker&logoColor=white)
 ![AirComix Compatible](https://img.shields.io/badge/AirComix-100%25%20Compatible-blue?style=for-the-badge)
@@ -52,7 +52,7 @@ docker-compose up -d
 ### 로컬 설치
 
 ```bash
-# Python 3.11+ 필요
+# Python 3.14+ 필요
 python3 -m venv .venv
 source .venv/bin/activate  # Linux/macOS
 # .venv\Scripts\activate   # Windows

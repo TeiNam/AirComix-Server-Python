@@ -15,14 +15,12 @@ echo "=================================="
 
 # 1. Python 버전 확인
 echo -e "\n${BLUE}1. Python 버전 확인${NC}"
-if command -v python3.11 &> /dev/null; then
-    PYTHON_CMD="python3.11"
-elif command -v python3 &> /dev/null; then
+if command -v python3 &> /dev/null; then
     PYTHON_VERSION=$(python3 --version | cut -d' ' -f2 | cut -d'.' -f1,2)
-    if [[ "$PYTHON_VERSION" == "3.11" || "$PYTHON_VERSION" == "3.12" ]]; then
+    if python3 -c 'import sys; sys.exit(sys.version_info < (3, 14))'; then
         PYTHON_CMD="python3"
     else
-        echo -e "${RED}Python 3.11 이상이 필요합니다. 현재 버전: $PYTHON_VERSION${NC}"
+        echo -e "${RED}Python 3.14 이상이 필요합니다. 현재 버전: $PYTHON_VERSION${NC}"
         exit 1
     fi
 else

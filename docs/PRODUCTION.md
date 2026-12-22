@@ -29,7 +29,7 @@ sudo ./scripts/check-production.sh
 - **CPU**: 1 vCPU
 - **RAM**: 512MB
 - **Storage**: 1GB (애플리케이션) + 만화 컬렉션 크기
-- **Python**: 3.11+
+- **Python**: 3.14+
 
 ### 권장 사양
 - **CPU**: 2+ vCPU
@@ -41,12 +41,15 @@ sudo ./scripts/check-production.sh
 ```bash
 # Ubuntu/Debian
 sudo apt-get update
-sudo apt-get install -y python3.11 python3.11-venv python3.11-dev \
-    build-essential unrar-free nginx supervisor curl git
+sudo apt-get install -y build-essential unrar-free nginx supervisor curl git
 
 # CentOS/RHEL/Fedora
-sudo dnf install -y python3.11 python3.11-devel gcc gcc-c++ make \
+sudo dnf install -y gcc gcc-c++ make \
     unrar nginx supervisor curl git
+
+# Python 3.15 (배포판 패키지에 없을 수 있어 uv 로 설치)
+curl -LsSf https://astral.sh/uv/install.sh | sh
+uv python install 3.15
 ```
 
 ## 배포 아키텍처

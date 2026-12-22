@@ -18,7 +18,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        python-version: ["3.11", "3.12"]
+        python-version: ["3.14", "3.15"]
 
     env:
       # 설정 검증이 실제 디렉토리를 요구하므로 워크스페이스 안에 만든다
@@ -43,5 +43,5 @@ jobs:
         run: uv run --locked --extra dev pytest -q
 
       - name: Run tests with coverage
-        if: matrix.python-version == '3.12'
+        if: matrix.python-version == '3.15'
         run: uv run --locked --extra dev pytest --cov=app --cov-report=term-missing -q
