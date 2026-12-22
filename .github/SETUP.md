@@ -24,7 +24,6 @@ GitHub 저장소의 Settings > Secrets and variables > Actions에서 다음 secr
 - **기능**:
   - Python 3.14, 3.15에서 테스트 실행
   - 코드 커버리지 측정 및 Codecov 업로드
-  - 코드 품질 검사 (Black, isort, flake8, mypy)
 
 ### 2. Docker 빌드 워크플로우 (`docker-build.yml`)
 - **트리거**: main, develop 브랜치 push, 태그 push, PR
@@ -92,12 +91,6 @@ make test
 
 # Docker 이미지 빌드
 make build
-
-# 코드 품질 검사
-black --check app/ tests/
-isort --check-only app/ tests/
-flake8 app/ tests/
-mypy app/
 ```
 
 ## 문제 해결
