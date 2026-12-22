@@ -105,7 +105,6 @@ examples/
 # 설정 파일
 .kiro/
 deployment/
-php_origins/
 
 # GitHub Actions
 .github/
@@ -130,9 +129,6 @@ docker-compose*.yml
 # =============================================================================
 # 개발 도구 (Development Tools)
 # =============================================================================
-.black
-.isort.cfg
-.flake8
 
 # Makefile (선택적으로 제외)
 Makefile
