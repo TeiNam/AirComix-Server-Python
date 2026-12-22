@@ -57,23 +57,7 @@ python -m pytest tests/ -v --cov=app --cov-report=html
 make test-build
 ```
 
-### 5. 코드 품질 검사
-
-```bash
-# Black 포매팅
-black app/ tests/
-
-# isort import 정렬
-isort app/ tests/
-
-# flake8 린팅
-flake8 app/ tests/
-
-# mypy 타입 체크
-mypy app/
-```
-
-### 6. 서버 실행
+### 5. 서버 실행
 
 ```bash
 # 개발 서버 실행
@@ -161,12 +145,7 @@ git checkout -b feature/new-feature
 # 4. 테스트 실행
 python -m pytest tests/ -v
 
-# 5. 코드 품질 검사
-black app/ tests/
-isort app/ tests/
-flake8 app/ tests/
-
-# 6. 커밋 및 푸시
+# 5. 커밋 및 푸시
 git add .
 git commit -m "feat: 새 기능 추가"
 git push origin feature/new-feature
