@@ -81,7 +81,7 @@ jobs:
         - **AirComix iOS 앱**: https://apps.apple.com/app/aircomix/
         
         ### 📄 라이선스
-        MIT License
+        GPL-3.0-only
         EOF
 
     - name: Create and push initial tag

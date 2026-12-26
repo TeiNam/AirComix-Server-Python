@@ -1,0 +1,149 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "From a comic folder to a page in AirComix",
+    "locale": "en",
+    "quality_profile": "showcase",
+    "animation": "none",
+    "legend": {
+      "mode": "hidden"
+    },
+    "output": "workflow.en.html"
+  },
+  "lanes": [
+    {
+      "id": "you",
+      "label": "You and AirComix"
+    },
+    {
+      "id": "server",
+      "label": "Server"
+    }
+  ],
+  "mainPath": [
+    "add",
+    "con",
+    "chk",
+    "lst",
+    "pick",
+    "ext",
+    "read"
+  ],
+  "nodes": [
+    {
+      "id": "add",
+      "lane": "you",
+      "col": 0,
+      "type": "external",
+      "label": "Add comics",
+      "sublabel": "folders, ZIP, RAR"
+    },
+    {
+      "id": "con",
+      "lane": "you",
+      "col": 1,
+      "type": "frontend",
+      "label": "Connect AirComix",
+      "sublabel": "IP, port 31257"
+    },
+    {
+      "id": "chk",
+      "lane": "server",
+      "col": 1,
+      "type": "security",
+      "label": "Check password",
+      "sublabel": "only if turned on"
+    },
+    {
+      "id": "lst",
+      "lane": "server",
+      "col": 2,
+      "type": "backend",
+      "label": "List and covers",
+      "sublabel": "folder or archive"
+    },
+    {
+      "id": "pick",
+      "lane": "you",
+      "col": 2,
+      "type": "frontend",
+      "label": "Pick a comic",
+      "sublabel": "tap a page"
+    },
+    {
+      "id": "ext",
+      "lane": "server",
+      "col": 3,
+      "type": "backend",
+      "label": "Pull one page",
+      "sublabel": "never unpacked"
+    },
+    {
+      "id": "read",
+      "lane": "you",
+      "col": 3,
+      "type": "frontend",
+      "label": "Read",
+      "sublabel": "page on screen"
+    }
+  ],
+  "edges": [
+    {
+      "id": "add_con",
+      "from": "add",
+      "to": "con",
+      "label": "start the server",
+      "role": "main"
+    },
+    {
+      "id": "con_chk",
+      "from": "con",
+      "to": "chk",
+      "label": "request",
+      "role": "main"
+    },
+    {
+      "id": "chk_con",
+      "from": "chk",
+      "to": "con",
+      "label": "wrong password",
+      "role": "return"
+    },
+    {
+      "id": "chk_lst",
+      "from": "chk",
+      "to": "lst",
+      "label": "allowed",
+      "role": "main"
+    },
+    {
+      "id": "lst_pick",
+      "from": "lst",
+      "to": "pick",
+      "label": "names, covers",
+      "role": "main"
+    },
+    {
+      "id": "pick_ext",
+      "from": "pick",
+      "to": "ext",
+      "label": "open page",
+      "role": "main"
+    },
+    {
+      "id": "ext_read",
+      "from": "ext",
+      "to": "read",
+      "label": "image",
+      "role": "main"
+    },
+    {
+      "id": "read_pick",
+      "from": "read",
+      "to": "pick",
+      "label": "next page",
+      "role": "return"
+    }
+  ]
+}

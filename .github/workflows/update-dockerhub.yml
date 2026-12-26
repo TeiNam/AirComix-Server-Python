@@ -100,7 +100,7 @@ jobs:
         
         ## 📄 라이선스
         
-        MIT License - 자세한 내용은 [LICENSE](https://github.com/TeiNam/AirComix-Server-Python/blob/main/LICENSE) 참조
+        GPL-3.0-only - 자세한 내용은 [LICENSE](https://github.com/TeiNam/AirComix-Server-Python/blob/main/LICENSE) 참조
         EOF
 
     - name: Update Docker Hub Description

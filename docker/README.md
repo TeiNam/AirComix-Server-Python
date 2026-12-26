@@ -225,4 +225,4 @@ docker exec aircomix-server ps aux
 
 ## 📄 라이선스
 
-MIT License
+GPL-3.0-only - 자세한 내용은 [LICENSE](../LICENSE) 참조

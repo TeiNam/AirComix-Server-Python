@@ -1,0 +1,149 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "만화 폴더에서 AirComix 화면까지",
+    "locale": "ko",
+    "quality_profile": "showcase",
+    "animation": "none",
+    "legend": {
+      "mode": "hidden"
+    },
+    "output": "workflow.ko.html"
+  },
+  "lanes": [
+    {
+      "id": "you",
+      "label": "사용자와 AirComix"
+    },
+    {
+      "id": "server",
+      "label": "서버"
+    }
+  ],
+  "mainPath": [
+    "add",
+    "con",
+    "chk",
+    "lst",
+    "pick",
+    "ext",
+    "read"
+  ],
+  "nodes": [
+    {
+      "id": "add",
+      "lane": "you",
+      "col": 0,
+      "type": "external",
+      "label": "만화 넣기",
+      "sublabel": "폴더, ZIP, RAR"
+    },
+    {
+      "id": "con",
+      "lane": "you",
+      "col": 1,
+      "type": "frontend",
+      "label": "AirComix 연결",
+      "sublabel": "서버 IP, 포트 31257"
+    },
+    {
+      "id": "chk",
+      "lane": "server",
+      "col": 1,
+      "type": "security",
+      "label": "비밀번호 확인",
+      "sublabel": "켰을 때만"
+    },
+    {
+      "id": "lst",
+      "lane": "server",
+      "col": 2,
+      "type": "backend",
+      "label": "목록과 표지 전송",
+      "sublabel": "폴더 또는 압축 파일"
+    },
+    {
+      "id": "pick",
+      "lane": "you",
+      "col": 2,
+      "type": "frontend",
+      "label": "만화 고르기",
+      "sublabel": "페이지 선택"
+    },
+    {
+      "id": "ext",
+      "lane": "server",
+      "col": 3,
+      "type": "backend",
+      "label": "한 쪽만 꺼내기",
+      "sublabel": "디스크에 풀지 않음"
+    },
+    {
+      "id": "read",
+      "lane": "you",
+      "col": 3,
+      "type": "frontend",
+      "label": "읽기",
+      "sublabel": "화면에 표시"
+    }
+  ],
+  "edges": [
+    {
+      "id": "add_con",
+      "from": "add",
+      "to": "con",
+      "label": "서버 실행",
+      "role": "main"
+    },
+    {
+      "id": "con_chk",
+      "from": "con",
+      "to": "chk",
+      "label": "요청",
+      "role": "main"
+    },
+    {
+      "id": "chk_con",
+      "from": "chk",
+      "to": "con",
+      "label": "비밀번호 틀림",
+      "role": "return"
+    },
+    {
+      "id": "chk_lst",
+      "from": "chk",
+      "to": "lst",
+      "label": "통과",
+      "role": "main"
+    },
+    {
+      "id": "lst_pick",
+      "from": "lst",
+      "to": "pick",
+      "label": "이름, 표지",
+      "role": "main"
+    },
+    {
+      "id": "pick_ext",
+      "from": "pick",
+      "to": "ext",
+      "label": "페이지 열기",
+      "role": "main"
+    },
+    {
+      "id": "ext_read",
+      "from": "ext",
+      "to": "read",
+      "label": "이미지",
+      "role": "main"
+    },
+    {
+      "id": "read_pick",
+      "from": "read",
+      "to": "pick",
+      "label": "다음 쪽",
+      "role": "return"
+    }
+  ]
+}

@@ -1,0 +1,149 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "漫画フォルダーから AirComix の画面まで",
+    "locale": "ja",
+    "quality_profile": "showcase",
+    "animation": "none",
+    "legend": {
+      "mode": "hidden"
+    },
+    "output": "workflow.ja.html"
+  },
+  "lanes": [
+    {
+      "id": "you",
+      "label": "ユーザーと AirComix"
+    },
+    {
+      "id": "server",
+      "label": "サーバー"
+    }
+  ],
+  "mainPath": [
+    "add",
+    "con",
+    "chk",
+    "lst",
+    "pick",
+    "ext",
+    "read"
+  ],
+  "nodes": [
+    {
+      "id": "add",
+      "lane": "you",
+      "col": 0,
+      "type": "external",
+      "label": "漫画を入れる",
+      "sublabel": "フォルダー、ZIP、RAR"
+    },
+    {
+      "id": "con",
+      "lane": "you",
+      "col": 1,
+      "type": "frontend",
+      "label": "AirComix を接続",
+      "sublabel": "サーバー IP、ポート 31257"
+    },
+    {
+      "id": "chk",
+      "lane": "server",
+      "col": 1,
+      "type": "security",
+      "label": "パスワード確認",
+      "sublabel": "有効時のみ"
+    },
+    {
+      "id": "lst",
+      "lane": "server",
+      "col": 2,
+      "type": "backend",
+      "label": "一覧と表紙を送信",
+      "sublabel": "フォルダー、ZIP など"
+    },
+    {
+      "id": "pick",
+      "lane": "you",
+      "col": 2,
+      "type": "frontend",
+      "label": "漫画を選ぶ",
+      "sublabel": "ページを選択"
+    },
+    {
+      "id": "ext",
+      "lane": "server",
+      "col": 3,
+      "type": "backend",
+      "label": "1 ページだけ取り出す",
+      "sublabel": "ディスクに展開しない"
+    },
+    {
+      "id": "read",
+      "lane": "you",
+      "col": 3,
+      "type": "frontend",
+      "label": "読む",
+      "sublabel": "画面に表示"
+    }
+  ],
+  "edges": [
+    {
+      "id": "add_con",
+      "from": "add",
+      "to": "con",
+      "label": "サーバー起動",
+      "role": "main"
+    },
+    {
+      "id": "con_chk",
+      "from": "con",
+      "to": "chk",
+      "label": "リクエスト",
+      "role": "main"
+    },
+    {
+      "id": "chk_con",
+      "from": "chk",
+      "to": "con",
+      "label": "パスワード不一致",
+      "role": "return"
+    },
+    {
+      "id": "chk_lst",
+      "from": "chk",
+      "to": "lst",
+      "label": "許可",
+      "role": "main"
+    },
+    {
+      "id": "lst_pick",
+      "from": "lst",
+      "to": "pick",
+      "label": "名前、表紙",
+      "role": "main"
+    },
+    {
+      "id": "pick_ext",
+      "from": "pick",
+      "to": "ext",
+      "label": "ページを開く",
+      "role": "main"
+    },
+    {
+      "id": "ext_read",
+      "from": "ext",
+      "to": "read",
+      "label": "画像",
+      "role": "main"
+    },
+    {
+      "id": "read_pick",
+      "from": "read",
+      "to": "pick",
+      "label": "次のページ",
+      "role": "return"
+    }
+  ]
+}

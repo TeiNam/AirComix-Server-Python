@@ -190,6 +190,25 @@ tail -f logs/comix-server.log
 open htmlcov/index.html  # macOS
 xdg-open htmlcov/index.html  # Linux
 ```
+
+## 프로젝트 구조
+
+```
+AirComix-Server-Python/
+├── app/                        # 메인 애플리케이션
+├── docker/                     # Docker 설정
+│   ├── Dockerfile              # 프로덕션 이미지
+│   ├── Dockerfile.dev          # 개발 이미지
+│   ├── docker-compose.yml      # 프로덕션 설정
+│   ├── docker-compose.dev.yml  # 개발 설정
+│   └── .env.example            # 환경 변수 예시
+├── deployment/                 # systemd, Nginx, Supervisor, Synology 설정
+├── examples/                   # 예제
+├── tests/                      # 테스트
+├── scripts/                    # 유틸리티 스크립트
+└── docs/                       # 문서
+```
+
 ## 릴리스
 
 버전의 단일 출처는 `pyproject.toml` 이다. `app.__version__` 은 설치된 패키지
