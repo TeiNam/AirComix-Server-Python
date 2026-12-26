@@ -43,6 +43,7 @@ FROM python:3.15-slim AS production
 # 메타데이터 라벨
 LABEL maintainer="Comix Server Team" \
       description="Comic book streaming server compatible with AirComix iOS app" \
+      org.opencontainers.image.licenses="GPL-3.0-only" \
       org.opencontainers.image.source="https://github.com/comix-server/comix-server-python"
 
 # 런타임 환경 변수 설정
@@ -76,7 +77,7 @@ WORKDIR /app
 # 애플리케이션 코드 복사
 COPY --chown=comix:comix app/ ./app/
 COPY --chown=comix:comix images/ ./images/
-COPY --chown=comix:comix README.md ./
+COPY --chown=comix:comix README.md LICENSE ./
 
 # 만화 디렉토리 생성 및 권한 설정
 # 만화 디렉토리는 읽기 전용으로 마운트되므로 썸네일 캐시는 별도 경로에 둔다.
