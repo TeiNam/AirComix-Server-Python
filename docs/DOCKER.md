@@ -2,6 +2,35 @@
 
 Comix Server를 Docker를 사용하여 쉽게 배포하고 실행할 수 있습니다.
 
+## 공개 이미지
+
+릴리스마다 Docker Hub 와 GitHub Container Registry 에 같은 태그를 올립니다. 플랫폼은 `linux/amd64` 와 `linux/arm64` 입니다.
+
+```bash
+docker pull teinam/aircomix-server:1
+docker pull ghcr.io/teinam/aircomix-server:1
+```
+
+| 태그 | 설명 |
+|------|------|
+| `1.1.0` | 특정 버전 고정 |
+| `1.1`, `1` | 해당 마이너/메이저의 최신 릴리스 |
+| `latest` | 최신 정식 릴리스 |
+| `main`, `vX.Y.Z-preview` | main 최신 빌드. 정식 릴리스가 아니며 `vX.Y.Z-preview` 는 Docker Hub 에만 있음 |
+
+## 소스에서 빌드
+
+```bash
+git clone https://github.com/TeiNam/AirComix-Server-Python.git
+cd AirComix-Server-Python/docker
+cp .env.example .env
+# .env 의 MANGA_DIRECTORY 를 만화 폴더의 절대 경로로 바꾼 뒤 실행합니다
+docker compose up -d --build
+```
+
+상태는 `docker compose ps`, 로그는 `docker compose logs -f`, 중지는 `docker compose down` 으로 처리합니다.
+핫 리로드가 되는 개발 서버는 `docker compose -f docker-compose.dev.yml up -d` 로 띄웁니다.
+
 ## 빠른 시작
 
 ### 1. 환경 설정
